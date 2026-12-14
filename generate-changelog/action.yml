@@ -19,5 +19,5 @@ outputs:
     description: the changelog, base64 encoded
 
 runs:
-  using: node16
+  using: node24
   main: run.js

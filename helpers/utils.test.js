@@ -1,9 +1,9 @@
-const test = require('ava');
-const {
+import test from 'ava';
+import {
   commitMatcher,
   optionalInput,
   optionalBooleanInput,
-} = require('./utils');
+} from './utils.js';
 
 // COMMIT MATCHING TESTS
 

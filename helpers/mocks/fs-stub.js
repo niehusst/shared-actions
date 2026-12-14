@@ -1,6 +1,6 @@
-const sinon = require('sinon');
+import sinon from 'sinon';
 
-class FsStub {
+export default class FsStub {
   constructor(data = {}) {
     this.data = data;
     this.readFile = sinon.stub().callsFake(this.mockReadFile);
@@ -15,5 +15,3 @@ class FsStub {
     this.data[key] = value;
   }
 }
-
-module.exports = FsStub;

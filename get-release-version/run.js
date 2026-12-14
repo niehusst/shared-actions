@@ -1,7 +1,11 @@
-const semver = require('semver');
-const coreImport = require('@actions/core');
-const execImport = require('util').promisify(require('child_process').exec);
-const { commitMatcher, COMMIT_TYPES } = require('../helpers/utils');
+import { promisify } from 'node:util';
+import { exec as execCallback } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import semver from 'semver';
+import * as coreImport from '@actions/core';
+import { commitMatcher, COMMIT_TYPES } from '../helpers/utils.js';
+
+const execImport = promisify(execCallback);
 
 const releaseRank = {
   none: 0,
@@ -71,9 +75,9 @@ async function run({ core = coreImport, exec = execImport } = {}) {
   core.setOutput('version', nextVersion);
 }
 
-module.exports = run;
+export default run;
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch((e) => {
     console.error(e);
     coreImport.setFailed(e);

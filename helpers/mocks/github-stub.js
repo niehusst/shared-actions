@@ -1,6 +1,6 @@
-const sinon = require('sinon');
+import sinon from 'sinon';
 
-class GithubStub {
+export default class GithubStub {
   constructor(context) {
     this.context = context;
     this.client = {
@@ -16,5 +16,3 @@ class GithubStub {
     return { rest: this.client };
   }
 }
-
-module.exports = GithubStub;

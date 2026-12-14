@@ -31,7 +31,7 @@ function optionalBooleanInput(input) {
   return null;
 }
 
-module.exports = {
+export {
   commitMatcher,
   COMMIT_TYPES,
   optionalInput,

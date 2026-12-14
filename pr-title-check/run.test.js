@@ -1,7 +1,7 @@
-const test = require('ava');
-const GithubStub = require('../helpers/mocks/github-stub');
-const CoreStub = require('../helpers/mocks/core-stub');
-const run = require('./run');
+import test from 'ava';
+import GithubStub from '../helpers/mocks/github-stub.js';
+import CoreStub from '../helpers/mocks/core-stub.js';
+import run from './run.js';
 
 test.beforeEach((t) => {
   t.context.deps = {

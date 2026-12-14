@@ -1,6 +1,7 @@
-const githubImport = require('@actions/github');
-const coreImport = require('@actions/core');
-const { commitMatcher } = require('../helpers/utils');
+import { pathToFileURL } from 'node:url';
+import * as githubImport from '@actions/github';
+import * as coreImport from '@actions/core';
+import { commitMatcher } from '../helpers/utils.js';
 
 function run({ github = githubImport, core = coreImport } = {}) {
   const { title } = github.context.payload.pull_request;
@@ -10,8 +11,8 @@ function run({ github = githubImport, core = coreImport } = {}) {
   }
 }
 
-module.exports = run;
+export default run;
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run();
 }
