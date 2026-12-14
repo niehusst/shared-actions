@@ -1,8 +1,8 @@
-const test = require('ava');
-const FsStub = require('../helpers/mocks/fs-stub');
-const CoreStub = require('../helpers/mocks/core-stub');
-const GithubStub = require('../helpers/mocks/github-stub');
-const run = require('./run');
+import test from 'ava';
+import FsStub from '../helpers/mocks/fs-stub.js';
+import CoreStub from '../helpers/mocks/core-stub.js';
+import GithubStub from '../helpers/mocks/github-stub.js';
+import run from './run.js';
 
 test.beforeEach((t) => {
   t.context = {

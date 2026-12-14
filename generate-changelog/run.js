@@ -1,5 +1,9 @@
-const coreImport = require('@actions/core');
-const execImport = require('util').promisify(require('child_process').exec);
+import { promisify } from 'node:util';
+import { exec as execCallback } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import * as coreImport from '@actions/core';
+
+const execImport = promisify(execCallback);
 
 function makeList(array) {
   if (array.length === 0) {
@@ -59,9 +63,9 @@ ${makeList(fixes)}
   core.setOutput('changelog_base64', changelogBase64);
 }
 
-module.exports = run;
+export default run;
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch((e) => {
     console.error(e);
     coreImport.setFailed(e);

@@ -2,5 +2,5 @@ name: 'PR title check'
 description: 'Enforce Conventional Commit Conformance'
 
 runs:
-    using: node16
+    using: node24
     main: 'run.js'

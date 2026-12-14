@@ -1,6 +1,6 @@
-const sinon = require('sinon');
+import sinon from 'sinon';
 
-class CoreStub {
+export default class CoreStub {
   constructor(inputs) {
     this.inputs = inputs || {};
     this.outputs = {};
@@ -26,5 +26,3 @@ class CoreStub {
     this.outputs[key] = String(value);
   }
 }
-
-module.exports = CoreStub;

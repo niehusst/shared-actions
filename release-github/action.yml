@@ -40,5 +40,5 @@ outputs:
     description: ID of the created github release
 
 runs:
-  using: node16
+  using: node24
   main: run.js

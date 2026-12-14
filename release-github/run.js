@@ -1,9 +1,10 @@
-const Promise = require('bluebird');
-const path = require('path');
-const githubImport = require('@actions/github');
-const coreImport = require('@actions/core');
-const fsImport = require('fs').promises;
-const { optionalInput, optionalBooleanInput } = require('../helpers/utils');
+import { pathToFileURL } from 'node:url';
+import Promise from 'bluebird';
+import path from 'node:path';
+import * as githubImport from '@actions/github';
+import * as coreImport from '@actions/core';
+import * as fsImport from 'node:fs/promises';
+import { optionalInput, optionalBooleanInput } from '../helpers/utils.js';
 
 async function run({
   github = githubImport,
@@ -87,9 +88,9 @@ async function run({
   return testOutput;
 }
 
-module.exports = run;
+export default run;
 
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().catch((e) => {
     console.error(e);
     coreImport.setFailed(e);

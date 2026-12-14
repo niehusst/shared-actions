@@ -21,5 +21,5 @@ outputs:
     description: semantic version number of next release
 
 runs:
-  using: node16
+  using: node24
   main: run.js

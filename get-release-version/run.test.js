@@ -1,7 +1,7 @@
-const test = require('ava');
-const sinon = require('sinon');
-const CoreStub = require('../helpers/mocks/core-stub');
-const run = require('./run');
+import test from 'ava';
+import sinon from 'sinon';
+import CoreStub from '../helpers/mocks/core-stub.js';
+import run from './run.js';
 
 test.beforeEach((t) => {
   t.context.deps = {
